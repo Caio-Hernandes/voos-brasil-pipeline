@@ -1,0 +1,43 @@
+models:
+  - name: fato_voo
+    columns:
+      - name: data
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_data'), field: data}
+      - name: empresa_icao
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_empresa'), field: empresa_icao}
+      - name: origem_icao
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_aeroporto'), field: aeroporto_icao}
+      - name: destino_icao
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_aeroporto'), field: aeroporto_icao}
+      - name: situacao
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Pontual, Atrasado, Atrasou no caminho, Recuperou o atraso, Cancelado, Sem informação]
+
+  - name: dim_data
+    columns:
+      - name: data
+        data_tests: [unique, not_null]
+
+  - name: dim_empresa
+    columns:
+      - name: empresa_icao
+        data_tests: [unique, not_null]
+
+  - name: dim_aeroporto
+    columns:
+      - name: aeroporto_icao
+        data_tests: [unique, not_null]

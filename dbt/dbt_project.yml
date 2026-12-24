@@ -1,0 +1,7 @@
+name: voos
+version: "1.0.0"
+profile: voos
+
+models:
+  voos:
+    +materialized: table

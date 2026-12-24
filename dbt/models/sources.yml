@@ -1,0 +1,6 @@
+sources:
+  - name: silver
+    database: workspace
+    schema: silver
+    tables:
+      - name: voos

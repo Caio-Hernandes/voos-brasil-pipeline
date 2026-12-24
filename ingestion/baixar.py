@@ -1,6 +1,7 @@
-"""Baixa o arquivo de um mês do VRA (voos da ANAC) para data/.
+"""Baixa o arquivo de um mês do VRA (voos da ANAC).
 
-Uso: python ingestion/baixar.py 2026-09
+Uso: python ingestion/baixar.py AAAA-MM [pasta]
+A pasta padrão é data/. No Databricks, é o caminho do Volume.
 """
 
 import re
@@ -10,7 +11,6 @@ from pathlib import Path
 from urllib.request import urlopen
 
 URL = "https://siros.anac.gov.br/siros/registros/diversos/vra/{ano}/VRA_{ano}_{mes}.csv"
-PASTA = Path(__file__).resolve().parent.parent / "data"
 
 COLUNAS = [
     "Sigla ICAO Empresa Aérea", "Empresa Aérea", "Número Voo", "Código DI",
@@ -33,11 +33,11 @@ def validar_cabecalho(caminho: Path) -> None:
         raise ValueError(f"Cabeçalho inesperado em {caminho.name}: {colunas}")
 
 
-def baixar(mes_referencia: str) -> Path:
+def baixar(mes_referencia: str, pasta: Path) -> Path:
     ano, mes = mes_referencia.split("-")
-    destino = PASTA / f"VRA_{ano}_{mes}.csv"
+    destino = pasta / f"VRA_{ano}_{mes}.csv"
     parcial = destino.with_suffix(".parcial")
-    PASTA.mkdir(exist_ok=True)
+    pasta.mkdir(exist_ok=True)
 
     with urlopen(URL.format(ano=ano, mes=mes), timeout=60) as resposta:
         esperado = int(resposta.headers["Content-Length"])
@@ -55,7 +55,7 @@ def baixar(mes_referencia: str) -> Path:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", sys.argv[1]):
-        sys.exit("Uso: python ingestion/baixar.py AAAA-MM")
-    caminho = baixar(sys.argv[1])
+    if len(sys.argv) not in (2, 3) or not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", sys.argv[1]):
+        sys.exit("Uso: python ingestion/baixar.py AAAA-MM [pasta]")
+    caminho = baixar(sys.argv[1], Path(sys.argv[2] if len(sys.argv) == 3 else "data"))
     print(f"{caminho} ({caminho.stat().st_size:,} bytes)")
