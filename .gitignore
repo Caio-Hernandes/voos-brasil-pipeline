@@ -1,0 +1,15 @@
+# dados baixados
+data/
+
+# Python
+.venv/
+__pycache__/
+
+# credenciais e dbt
+.env
+.databrickscfg
+.databricks/
+profiles.yml
+target/
+dbt_packages/
+logs/
