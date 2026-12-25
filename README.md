@@ -49,3 +49,5 @@ Com a [CLI do Databricks](https://docs.databricks.com/aws/en/dev-tools/cli/insta
 databricks bundle deploy
 databricks bundle run voos
 ```
+
+Depois de publicado, o Job roda toda segunda às 6h, tenta o download até três vezes e avisa por e-mail se falhar.

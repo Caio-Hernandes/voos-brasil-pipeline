@@ -33,6 +33,14 @@ resources:
   jobs:
     voos:
       name: voos
+      # Toda segunda, às 6h. A ANAC publica por mês, mas regrava arquivos antigos sem data fixa.
+      schedule:
+        quartz_cron_expression: "0 0 6 ? * MON"
+        timezone_id: America/Sao_Paulo
+      timeout_seconds: 3600
+      # Avisa quem publicou o projeto, sem deixar o e-mail escrito aqui.
+      email_notifications:
+        on_failure: ["${workspace.current_user.userName}"]
       parameters:
         # Meses separados por vírgula, ou "todos".
         - name: meses
@@ -49,6 +57,9 @@ resources:
       tasks:
         - task_key: baixar
           environment_key: padrao
+          # Só o download se repete: ele depende do site da ANAC, onde a falha costuma passar.
+          max_retries: 2
+          min_retry_interval_millis: 300000
           spark_python_task:
             python_file: ingestion/baixar.py
             parameters: ["{{job.parameters.meses}}", "${var.volume}"]
