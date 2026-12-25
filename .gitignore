@@ -4,12 +4,14 @@ data/
 # Python
 .venv/
 __pycache__/
+.pytest_cache/
 
 # credenciais e dbt
 .env
 .databrickscfg
 .databricks/
 profiles.yml
+!dbt/ci/profiles.yml
 target/
 dbt_packages/
 logs/

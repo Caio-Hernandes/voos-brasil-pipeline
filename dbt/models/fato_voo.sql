@@ -7,7 +7,8 @@ with voos as (
         timestampdiff(minute, chegada_prevista, chegada_real) as atraso_chegada_min
     from {{ source('silver', 'voos') }}
     where codigo_di = '0'
-      and tipo_linha in ('N', 'I')
+      -- Os demais tipos são carga e correio. R, H e E só aparecem nos anos mais antigos.
+      and tipo_linha in ('N', 'I', 'R', 'H', 'E')
       and partida_prevista is not null
 )
 
@@ -19,7 +20,13 @@ select
     origem_icao,
     destino_icao,
     numero_voo,
-    case tipo_linha when 'N' then 'Nacional' else 'Internacional' end as tipo_linha,
+    case tipo_linha
+        when 'N' then 'Nacional'
+        when 'I' then 'Internacional'
+        when 'R' then 'Regional'
+        when 'H' then 'Sub-regional'
+        when 'E' then 'Especial'
+    end as tipo_linha,
     hour(partida_prevista) as hora_partida_prevista,
     -- Atraso é mais de 30 minutos, a regra que reproduz os números da ANAC.
     case

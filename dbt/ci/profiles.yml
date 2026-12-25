@@ -1,0 +1,11 @@
+# Só para o "dbt parse" da CI, que não conecta. No Databricks, o Job cria o perfil real.
+voos:
+  target: ci
+  outputs:
+    ci:
+      type: databricks
+      host: ci.invalid
+      http_path: /ci
+      token: ci
+      catalog: workspace
+      schema: gold
