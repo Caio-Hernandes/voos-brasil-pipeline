@@ -31,6 +31,9 @@ select
     -- Atraso é mais de 30 minutos, a regra que reproduz os números da ANAC.
     case
         when situacao = 'CANCELADO' then 'Cancelado'
+        -- De out/2015 a mar/2018, muitos voos realizados vêm sem horário real. Nos números
+        -- oficiais, eles contam como não atrasados. Os minutos de atraso continuam nulos.
+        when situacao = 'REALIZADO' and partida_real is null and chegada_real is null then 'Pontual'
         when atraso_partida_min is null or atraso_chegada_min is null then 'Sem informação'
         when atraso_partida_min > 30 and atraso_chegada_min > 30 then 'Atrasado'
         when atraso_partida_min > 30 then 'Recuperou o atraso'

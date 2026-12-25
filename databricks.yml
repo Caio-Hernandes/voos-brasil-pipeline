@@ -36,7 +36,7 @@ resources:
       parameters:
         # Meses separados por vírgula, ou "todos".
         - name: meses
-          default: "2010-01,2010-06,2010-12,2011-03,2015-07,2019-07,2024-07,2026-09"
+          default: todos
       environments:
         - environment_key: padrao
           spec:

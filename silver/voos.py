@@ -99,7 +99,12 @@ def main() -> None:
             F.count_if(F.col("chegada_real") < F.col("partida_real")).alias("chegada_antes_da_partida"),
         )
     )
-    no_arquivo.join(na_tabela, "mes_arquivo", "full").orderBy("mes_arquivo").show(len(meses), False)
+    relatorio = no_arquivo.join(na_tabela, "mes_arquivo", "full").orderBy("mes_arquivo")
+    relatorio.show(len(meses), False)
+
+    vazios = set(meses) - {linha.mes_arquivo for linha in relatorio.select("mes_arquivo").collect()}
+    if vazios:
+        print("ATENÇÃO: arquivos sem nenhum voo:", sorted(vazios))
 
     # Só agora os meses contam como processados. Se algo falhar antes, a próxima execução os refaz.
     spark.sql(f"update workspace.bronze.arquivos set processado_em = current_timestamp() where {filtro}")

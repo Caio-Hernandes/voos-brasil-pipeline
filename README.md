@@ -10,6 +10,11 @@ Pipeline com os voos registrados pela ANAC ([VRA](https://www.gov.br/anac/pt-br/
 | `silver/` | Limpa com PySpark e troca só esses meses na tabela Delta |
 | `dbt/` | Monta o Star Schema e testa: `fato_voo`, `dim_data`, `dim_empresa` e `dim_aeroporto` |
 
+## Limitações dos dados
+
+- Junho e julho de 2014 estão vazios no site da ANAC.
+- De outubro de 2015 a março de 2018, muitos voos realizados não têm horário real. Eles contam como pontuais, a interpretação que mais se aproxima dos percentuais oficiais. A média de minutos de atraso não é confiável nesse período.
+
 ## Como rodar
 
 Com a [CLI do Databricks](https://docs.databricks.com/aws/en/dev-tools/cli/install) conectada a um workspace:
