@@ -27,6 +27,14 @@ models:
               arguments:
                 values: [Pontual, Atrasado, Atrasou no caminho, Recuperou o atraso, Cancelado, Sem informação]
 
+  - name: fato_voo_mensal
+    columns:
+      - name: mes
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_data'), field: data}
+
   - name: dim_data
     columns:
       - name: data

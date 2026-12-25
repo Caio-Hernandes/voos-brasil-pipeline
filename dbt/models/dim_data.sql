@@ -8,6 +8,10 @@ select
     data,
     year(data) as ano,
     month(data) as mes,
+    element_at(
+        array('jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'),
+        month(data)
+    ) as nome_mes,
     weekday(data) + 1 as numero_dia_semana,
     element_at(
         array('segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'),

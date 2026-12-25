@@ -8,12 +8,13 @@ Pipeline com os voos registrados pela ANAC ([VRA](https://www.gov.br/anac/pt-br/
 |---|---|
 | `ingestion/` | Baixa os CSVs que mudaram e valida tamanho e colunas |
 | `silver/` | Limpa com PySpark e troca só esses meses na tabela Delta |
-| `dbt/` | Monta o Star Schema e testa: `fato_voo`, `dim_data`, `dim_empresa` e `dim_aeroporto` |
+| `dbt/` | Monta o Star Schema e testa: `fato_voo`, `dim_data`, `dim_empresa` e `dim_aeroporto`. O `fato_voo_mensal` resume os voos para o Power BI |
 
 ## Limitações dos dados
 
 - Junho e julho de 2014 estão vazios no site da ANAC.
 - De outubro de 2015 a março de 2018, muitos voos realizados não têm horário real. Eles contam como pontuais, a interpretação que mais se aproxima dos percentuais oficiais. A média de minutos de atraso não é confiável nesse período.
+- Os cancelamentos caem de 8,8% em 2017 para 1,6% em 2019. Pode ser mudança no registro, e não melhora real.
 
 ## Desempenho
 
