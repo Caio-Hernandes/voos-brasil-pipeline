@@ -1,14 +1,27 @@
 # Voos Brasil Pipeline
 
-Pipeline com os voos registrados pela ANAC ([VRA](https://www.gov.br/anac/pt-br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/voo-regular-ativo-vra/62-voo-regular-ativo-vra)), para analisar atrasos e cancelamentos com Databricks, PySpark e dbt.
+Pipeline com os voos registrados pela ANAC ([VRA](https://www.gov.br/anac/pt-br/acesso-a-informacao/dados-abertos/areas-de-atuacao/voos-e-operacoes-aereas/voo-regular-ativo-vra/62-voo-regular-ativo-vra)), para analisar atrasos e cancelamentos com Databricks, PySpark, dbt e Power BI.
 
-**Em construção.** O pipeline baixa e processa só os meses novos ou regravados pela ANAC, e confere os totais com os números oficiais.
+![Dashboard de pontualidade dos voos](dashboard/dashboard.png)
+
+O pipeline baixa e processa só os meses novos ou regravados pela ANAC, e confere os totais com os números oficiais.
 
 | Etapa | O que faz |
 |---|---|
 | `ingestion/` | Baixa os CSVs que mudaram e valida tamanho e colunas |
 | `silver/` | Limpa com PySpark e troca só esses meses na tabela Delta |
 | `dbt/` | Monta o Star Schema e testa: `fato_voo`, `dim_data`, `dim_empresa` e `dim_aeroporto`. O `fato_voo_mensal` resume os voos para o Power BI |
+| `dashboard/` | Relatório do Power BI (`voos.pbix`) e o tema de cores |
+
+## O que os dados mostram
+
+De 2019 a outubro de 2026, considerando atraso a chegada mais de 30 minutos depois do previsto:
+
+- 7,7% dos voos atrasaram e 2,9% foram cancelados.
+- O atraso cresce ao longo do dia: 3,7% nos voos das 5h e 10,7% nos das 19h.
+- Dezembro é o pior mês (11,3%) e maio, o melhor (5,8%).
+- Entre as três maiores, a Gol atrasa mais (7,7%), seguida de Azul (6,9%) e Latam (6,5%).
+- 19% dos voos que saem mais de 30 minutos atrasados chegam dentro desse limite. Na Copa, são 69%.
 
 ## Limitações dos dados
 
@@ -52,3 +65,5 @@ databricks bundle run voos
 ```
 
 Depois de publicado, o Job roda toda segunda às 6h, tenta o download até três vezes e avisa por e-mail se falhar.
+
+O `voos.pbix` abre com os dados já importados. Para atualizar, troque o endereço do SQL Warehouse em **Transformar dados → Configurações da fonte de dados**.

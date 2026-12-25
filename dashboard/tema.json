@@ -1,0 +1,305 @@
+{
+  "name": "Painel de partidas",
+  "dataColors": [
+    "#CC9000",
+    "#4F94D4",
+    "#3E9E78"
+  ],
+  "foreground": "#F1EFE6",
+  "foregroundNeutralSecondary": "#B4B2A8",
+  "foregroundNeutralTertiary": "#8A897F",
+  "background": "#1D1E1C",
+  "backgroundLight": "#262724",
+  "backgroundNeutral": "#34362F",
+  "tableAccent": "#CC9000",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#F1EFE6"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#B4B2A8"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#F1EFE6"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#121311"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#121311"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1D1E1C"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#34362F"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            }
+          }
+        ],
+        "subTitle": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#B4B2A8"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#B4B2A8"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#34362F"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#B4B2A8"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#34362F"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#B4B2A8"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#1D1E1C"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#1D1E1C"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#262724"
+              }
+            }
+          }
+        ],
+        "total": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#1D1E1C"
+              }
+            }
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#34362F"
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": "#8A897F"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#1D1E1C"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            }
+          }
+        ],
+        "numericInputStyle": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#1D1E1C"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "value": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1EFE6"
+              }
+            }
+          }
+        ],
+        "label": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#B4B2A8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "shape": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}
